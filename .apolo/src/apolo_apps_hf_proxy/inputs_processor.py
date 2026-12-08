@@ -8,6 +8,7 @@ from apolo_app_types.helm.apps.common import (
     append_apolo_storage_integration_annotations,
     gen_apolo_storage_integration_labels,
     get_component_values,
+    get_resource_pools_for_preset,
 )
 from apolo_app_types.protocols.common import (
     ApoloFilesMount,
@@ -116,7 +117,8 @@ class HfProxyChartValueProcessor(BaseChartValueProcessor[HfProxyInputs]):
         preset = self.client.config.presets[preset_name]
 
         # Get component values (resources, labels, tolerations, affinity)
-        component_vals = await get_component_values(preset, preset_name)
+        resource_pools = get_resource_pools_for_preset(self.client, preset_name)
+        component_vals = await get_component_values(preset, preset_name, resource_pools)
 
         # Storage injection configuration using proper helper functions
         storage_mount = ApoloFilesMount(

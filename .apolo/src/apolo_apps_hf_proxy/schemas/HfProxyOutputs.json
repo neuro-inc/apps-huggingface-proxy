@@ -22,7 +22,7 @@
       "x-is-configurable": true,
       "x-meta-type": "inline",
       "x-title": "Apolo Files Path",
-      "x-type": "ApoloFilesFile"
+      "x-type": "ApoloFilesPath"
     },
     "ApoloSecret": {
       "properties": {
@@ -49,22 +49,14 @@
         "id": {
           "title": "Id",
           "type": "string",
-          "x-description": "The HuggingFace repository identifier.",
+          "x-description": "The HuggingFace repository identifier. E.g., 'username/repo_name'.",
           "x-is-advanced-field": false,
           "x-is-configurable": true,
           "x-meta-type": "inline",
           "x-title": "Repository ID"
         },
-        "name": {
-          "title": "Name",
-          "type": "string",
-          "x-description": "The model name.",
-          "x-is-advanced-field": false,
-          "x-is-configurable": true,
-          "x-meta-type": "inline",
-          "x-title": "Model Name"
-        },
         "visibility": {
+          "default": "private",
           "title": "Visibility",
           "type": "string",
           "x-description": "Repository visibility (public or private).",
@@ -74,7 +66,7 @@
           "x-title": "Visibility"
         },
         "gated": {
-          "default": false,
+          "default": true,
           "title": "Gated",
           "type": "boolean",
           "x-description": "Whether the model requires access approval.",
@@ -151,9 +143,7 @@
         }
       },
       "required": [
-        "id",
-        "name",
-        "visibility"
+        "id"
       ],
       "title": "HuggingFaceModelDetailDynamic",
       "type": "object",
@@ -161,7 +151,7 @@
       "x-is-advanced-field": false,
       "x-is-configurable": true,
       "x-meta-type": "dynamic",
-      "x-title": "HuggingFace Model Detail",
+      "x-title": "HuggingFace Model",
       "x-type": "HuggingFaceModelDetailDynamic"
     },
     "HuggingFaceToken": {
@@ -237,7 +227,7 @@
       "x-is-configurable": true,
       "x-meta-type": "inline",
       "x-title": "Service APIs",
-      "x-type": "ServiceAPI[GrpcAPI]"
+      "x-type": "ServiceAPI[WebApp]"
     },
     "WebApp": {
       "properties": {
@@ -310,7 +300,7 @@
       "x-is-configurable": true,
       "x-meta-type": "inline",
       "x-title": "HTTP API",
-      "x-type": "OpenAICompatibleEmbeddingsRestAPI"
+      "x-type": "WebApp"
     }
   },
   "description": "Output information from HuggingFace Proxy deployment.",
